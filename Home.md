@@ -19,6 +19,8 @@ Two rules are never broken, anywhere in the app:
 
 | Page | What's in it |
 |---|---|
+| **[[User Manual\|User-Manual]]** | The complete step-by-step tutorial — every feature, one page, numbered like a manual. Start here if you want the full walkthrough. |
+| **[[Changelog]]** | Every release, newest first, with downloads and SHA-256 checksums. |
 | **[[Getting Started\|Getting-Started]]** | Requirements, installing the app, first launch, switching language. |
 | **[[Game Setup and Launch\|Game-Setup-and-Launch]]** | Detecting your GTA V path, the component check, Script Hook V .NET nightly install, and **Launch Game / Launch Clean**. |
 | **[[Installing Mods\|Installing-Mods]]** | The install engine, `.zip` auto-extraction, Menyoo XML, add-on vehicles (dlcpacks), install modes, and conflict detection. |
@@ -55,5 +57,5 @@ violates Rockstar's Terms of Service.
 
 - [Repository](https://github.com/SpaceSquare640/GTAV_Mods_Manager)
 - [Releases](https://github.com/SpaceSquare640/GTAV_Mods_Manager/releases)
-- [In-repo User Manual](https://github.com/SpaceSquare640/GTAV_Mods_Manager/blob/main/docs/USER_MANUAL.md) (also available in [繁體中文](https://github.com/SpaceSquare640/GTAV_Mods_Manager/blob/main/docs/USER_MANUAL.zh-TW.md) / [简体中文](https://github.com/SpaceSquare640/GTAV_Mods_Manager/blob/main/docs/USER_MANUAL.zh-CN.md))
+- [[User Manual|User-Manual]] (this wiki, English) — also in [繁體中文](https://github.com/SpaceSquare640/GTAV_Mods_Manager/blob/main/docs/USER_MANUAL.zh-TW.md) / [简体中文](https://github.com/SpaceSquare640/GTAV_Mods_Manager/blob/main/docs/USER_MANUAL.zh-CN.md) in the repository
 - [License](https://github.com/SpaceSquare640/GTAV_Mods_Manager/blob/main/LICENSE)

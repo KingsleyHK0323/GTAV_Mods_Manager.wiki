@@ -1,4 +1,6 @@
 **[Home](Home)**
+- [[User Manual|User-Manual]]
+- [[Changelog]]
 
 **Setup**
 - [[Getting Started|Getting-Started]]
