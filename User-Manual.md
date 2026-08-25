@@ -72,8 +72,10 @@ Two rules are never broken, anywhere in the app:
 
 **Portable build (no installer):**
 
-1. Get `GTAV_Mods_Manager.exe` from the same release page.
-2. Keep it in the same folder as the `Localization` folder that ships alongside it.
+1. Get `GTAV_Mods_Manager_framework-dependent.zip` from the same release page and unzip it
+   (requires the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) to
+   already be installed).
+2. Keep `GTAV_Mods_Manager.exe` in the same folder as the `Localization` folder it ships with.
 3. Run `GTAV_Mods_Manager.exe`.
 
 **First launch:** the app opens **without** administrator rights, so there is no UAC prompt at

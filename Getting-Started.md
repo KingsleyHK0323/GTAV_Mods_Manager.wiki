@@ -20,17 +20,15 @@
    *Add/Remove Programs*.
 3. Launch it from the Start Menu (or let the installer launch it for you at the end).
 
-**Option B — the portable build**
+**Option B — the portable, no-installer build**
 
-1. Get `GTAV_Mods_Manager.exe` from the same release page.
-2. Keep it in the same folder as the `Localization` folder that ships alongside it (the app
-   reads language packs from `Localization` next to the executable).
-3. Double-click `GTAV_Mods_Manager.exe` — nothing is installed; move or delete the folder to
-   remove it.
-
-No .NET installation is required for either — both builds are self-contained. A smaller
-framework-dependent build is also published on the same release page if you already have the
-[.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) installed.
+1. Get `GTAV_Mods_Manager_framework-dependent.zip` from the same release page and unzip it
+   anywhere — nothing is installed; delete the folder to remove it.
+2. Keep `GTAV_Mods_Manager.exe` in the same folder as the `Localization` folder it ships with
+   (the app reads language packs from `Localization` next to the executable).
+3. Double-click `GTAV_Mods_Manager.exe`. This build requires the
+   [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) to already be
+   installed (the installer build in Option A does not need it).
 
 **Option C — build from source**: see [[Building and Releasing]].
 
