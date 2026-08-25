@@ -11,24 +11,34 @@
 
 ## Installing the app
 
-**Option A — download a release (recommended)**
+**Option A — the installer (recommended)**
 
-1. Get `GTAV_Mods_Manager.exe` from the [latest release](https://github.com/SpaceSquare640/GTAV_Mods_Manager/releases/latest).
+1. Get `GTAV_Mods_Manager_V<version>_setup.exe` from the [latest release](https://github.com/SpaceSquare640/GTAV_Mods_Manager/releases/latest).
+2. Run it and follow the wizard (license → install location → optional desktop icon → install).
+   It installs per-user under `%LOCALAPPDATA%`, so **no administrator rights are needed to
+   install it**, adds a Start Menu shortcut, and registers a normal uninstall entry under
+   *Add/Remove Programs*.
+3. Launch it from the Start Menu (or let the installer launch it for you at the end).
+
+**Option B — the portable build**
+
+1. Get `GTAV_Mods_Manager.exe` from the same release page.
 2. Keep it in the same folder as the `Localization` folder that ships alongside it (the app
    reads language packs from `Localization` next to the executable).
-3. Double-click `GTAV_Mods_Manager.exe`.
+3. Double-click `GTAV_Mods_Manager.exe` — nothing is installed; move or delete the folder to
+   remove it.
 
-No .NET installation is required — this build is self-contained. A smaller
+No .NET installation is required for either — both builds are self-contained. A smaller
 framework-dependent build is also published on the same release page if you already have the
 [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) installed.
 
-**Option B — build from source**: see [[Building and Releasing]].
+**Option C — build from source**: see [[Building and Releasing]].
 
 ## First launch
 
-The app opens **without** administrator rights, so there is no UAC prompt at launch. If you
-downloaded the `.exe`, Windows SmartScreen may warn that the app is unsigned — click **More
-info → Run anyway**. This is expected for any unsigned app downloaded from the internet.
+The app (and the installer itself) open **without** administrator rights, so there is no UAC
+prompt. If Windows SmartScreen warns that the app is unsigned, click **More info → Run
+anyway** — this is expected for any unsigned app downloaded from the internet.
 
 To verify your download is genuine, check that its SHA-256 hash matches the value printed in
 the release notes.

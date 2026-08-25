@@ -63,9 +63,16 @@ Two rules are never broken, anywhere in the app:
 
 ## 3. Installation & First Launch
 
-**Packaged build (recommended):**
+**Installer (recommended):**
 
-1. Get `GTAV_Mods_Manager.exe` from the [latest release](https://github.com/SpaceSquare640/GTAV_Mods_Manager/releases/latest).
+1. Get `GTAV_Mods_Manager_V<version>_setup.exe` from the [latest release](https://github.com/SpaceSquare640/GTAV_Mods_Manager/releases/latest).
+2. Run it and follow the wizard. It installs per-user under `%LOCALAPPDATA%` (no administrator
+   rights needed to install), adds a Start Menu shortcut, and registers a normal uninstall
+   entry under *Add/Remove Programs*.
+
+**Portable build (no installer):**
+
+1. Get `GTAV_Mods_Manager.exe` from the same release page.
 2. Keep it in the same folder as the `Localization` folder that ships alongside it.
 3. Run `GTAV_Mods_Manager.exe`.
 

@@ -4,6 +4,24 @@ All notable changes to **GTAV Mods Manager**, newest first. This page is generat
 
 ---
 
+## [v0.16.1](https://github.com/SpaceSquare640/GTAV_Mods_Manager/releases/tag/v0.16.1) — 2026-08-25
+
+## Changes
+- Add a proper Windows installer (GTAV_Mods_Manager_Vx.x.x_setup.exe) (c81d194)
+- Fix release notes: git log output was collapsed onto one line (45fb5e5)
+
+## Downloads
+- `GTAV_Mods_Manager_V0.16.1_setup.exe` — **recommended.** Installer: Start Menu shortcut, optional desktop icon, clean uninstall via Add/Remove Programs. No administrator rights needed to install.
+- `GTAV_Mods_Manager.exe` — portable, no installer, self-contained, no prerequisites.
+- `GTAV_Mods_Manager_framework-dependent.zip` — portable, smaller, requires the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0).
+
+## SHA-256
+- `GTAV_Mods_Manager_V0.16.1_setup.exe`: `FE250F641DB9C84F3634FC64D534BDC1EF93F3DAB64034BA042CE3E819B1B7A3`
+- `GTAV_Mods_Manager.exe`: `8418A43F753E3B7A6E24430ADA71CA22EF3ACBA50D2C65F5333B1191BB99AF41`
+- `GTAV_Mods_Manager_framework-dependent.zip`: `D90B6658B8E9AC372EC78B2B9B5DBD75470BC210C7A43EFD310BDA96854832B3`
+
+---
+
 ## [v0.16.0](https://github.com/SpaceSquare640/GTAV_Mods_Manager/releases/tag/v0.16.0) — 2026-08-25
 
 ## Changes
