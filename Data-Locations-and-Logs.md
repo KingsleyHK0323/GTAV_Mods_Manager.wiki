@@ -1,19 +1,39 @@
 # Data Locations and Logs
 
-These folders are created next to the executable. If that location is read-only (for example
-under `Program Files` without elevation), they are created under
-`%LOCALAPPDATA%\GTAV_Mods_Manager` instead.
+## Database
 
-| Path | Contents |
-|---|---|
-| `backups\` | Timestamped backup sets created before any overwrite/deletion, each with a manifest used for rollback. |
-| `backups\full\` | One-click full `mods\` folder backups (zip archives) — see [[Backup and Restore]]. |
-| `disabled\` | Staging area holding the files of disabled mods — see [[Managing Installed Mods|Managing-Installed-Mods]]. |
-| `logs\` | One log file per day (`app-YYYY-MM-DD.log`). |
-| `installed_mods.json` | Your tracked mod records (install/uninstall history, editable details). |
-| `settings.json` | Your preferences (install mode, update-check toggle, etc.). |
-| `crash.log` | Written next to the executable only if a fatal error occurs. |
-| `Localization\` | The tri-language JSON packs — see [[Getting Started]] → Switching language. |
+`gtavmm-core` keeps its own SQLite database — installed mods, history, profiles, settings, the
+AI assistant's configuration, prompt templates. It lives at the OS-standard per-app data
+directory (via the `directories` crate, org `SpaceSquare`, app `GTAVModsManager`):
 
-None of this data leaves your machine. See [[Safety Model]] for the rules governing what gets
-written where.
+- **Windows**: `%APPDATA%\SpaceSquare\GTAVModsManager\...\gtavmm.sqlite3`
+- **Linux**: `~/.local/share/SpaceSquare/GTAVModsManager/gtavmm.sqlite3` (or
+  `$XDG_DATA_HOME` if set)
+
+The exact subfolder depends on the `directories` crate's platform conventions — if you need the
+precise path on your machine, the CLI and app both resolve it the same way at startup.
+
+## Schema versioning
+
+The database schema is versioned via SQLite's `PRAGMA user_version` and migrates forward
+automatically when you run a newer build against an older database — no manual migration step,
+and no data loss on upgrade.
+
+## Settings
+
+Stored in the same database (`user_settings` table) — theme, language, AI provider/model
+choice, default auto-backup behavior, the auto-approve whitelist, and any manual game-path
+override. There's no separate plaintext config file to hunt for.
+
+## Secrets
+
+The AI assistant's cloud API key (if you use one) is stored in your OS's native credential
+store — Windows Credential Manager, or the Linux Secret Service (D-Bus) — never in the SQLite
+database or a plaintext file.
+
+## Crash reports
+
+`gtavmm report-crash "<description>"` generates a GitHub Issue draft with your description and
+relevant diagnostic info, after stripping your home-directory path from anything included. It
+only prints a URL and the draft text — nothing is sent anywhere until you open that URL and
+submit it yourself.

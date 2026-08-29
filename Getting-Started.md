@@ -1,65 +1,65 @@
 # Getting Started
 
-## System requirements
+## Which interface should I use?
 
-- Windows 10 or 11 (64-bit)
-- A legitimate installation of Grand Theft Auto V
-- Administrator rights are requested **only on demand** (when writing into the game folder)
-- Internet access is optional — used only for the update check and the Script Hook V .NET
-  nightly download
-- For building from source only: the .NET 8 SDK. The packaged download is self-contained.
+Right now, **the CLI is the complete way to use this tool**. The desktop app exists but only
+covers a few workflows so far (see [Home](Home) for the current breakdown). Everything on this
+page uses the CLI (`gtavmm`).
 
-## Installing the app
+## Prerequisites
 
-**Option A — the installer (recommended)**
+- A Rust toolchain, if building from source (`cargo build --release -p gtavmm-cli`). Prebuilt
+  binaries will be published on [GitHub Releases](https://github.com/SpaceSquare640/GTAV_Mods_Manager/releases)
+  once the project reaches its first tagged release.
+- Windows or Linux (including Proton/Wine installs of GTA V — detection covers both).
+- For single-player mods: [ScriptHookV](http://www.dev-c.com/gtav/scripthookv/) and, if your
+  mods are .NET scripts, [ScriptHookVDotNet](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases).
+  For anything touching `.rpf` archives, [OpenIV](https://openiv.com) (watch for lookalike
+  domains — `openiv.com` is the only official one).
+- For LSPDFR: [RAGE Plugin Hook](https://ragepluginhook.net) and LSPDFR itself.
 
-1. Get `GTAV_Mods_Manager_V<version>_setup.exe` from the [latest release](https://github.com/SpaceSquare640/GTAV_Mods_Manager/releases/latest).
-2. Run it and follow the wizard (license → install location → optional desktop icon → install).
-   It installs per-user under `%LOCALAPPDATA%`, so **no administrator rights are needed to
-   install it**, adds a Start Menu shortcut, and registers a normal uninstall entry under
-   *Add/Remove Programs*.
-3. Launch it from the Start Menu (or let the installer launch it for you at the end).
+## First run
 
-**Option B — the portable, no-installer build**
+1. Let the tool detect your game:
 
-1. Get `GTAV_Mods_Manager_framework-dependent.zip` from the same release page and unzip it
-   anywhere — nothing is installed; delete the folder to remove it.
-2. Keep `GTAV_Mods_Manager.exe` in the same folder as the `Localization` folder it ships with
-   (the app reads language packs from `Localization` next to the executable).
-3. Double-click `GTAV_Mods_Manager.exe`. This build requires the
-   [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) to already be
-   installed (the installer build in Option A does not need it).
+   ```
+   gtavmm detect-game
+   ```
 
-**Option C — build from source**: see [[Building and Releasing]].
+   This looks for a Legacy or Enhanced installation automatically (Steam/Epic/Rockstar
+   libraries, and common Proton paths on Linux). If it can't find one, or you want to point it
+   at a non-standard location, pass `--game-path <folder>` to any command.
 
-## First launch
+2. Check your core components are in place:
 
-The app (and the installer itself) open **without** administrator rights, so there is no UAC
-prompt. If Windows SmartScreen warns that the app is unsigned, click **More info → Run
-anyway** — this is expected for any unsigned app downloaded from the internet.
+   ```
+   gtavmm check-components
+   ```
 
-To verify your download is genuine, check that its SHA-256 hash matches the value printed in
-the release notes.
+   Confirms ScriptHookV / ScriptHookVDotNet / OpenIV / OpenRPF are where the tool expects them,
+   without installing anything.
 
-The interface starts in **English**.
+3. Preview a mod before touching anything:
 
-## The interface
+   ```
+   gtavmm inspect path/to/some-mod.zip
+   ```
 
-The window uses a minimalist dark theme on golden-ratio proportions, organized into pages:
+   Read-only — no files are written, nothing is recorded in the database. Shows you exactly what
+   `install` would do.
 
-- **Sidebar (left):** the logo and a navigation menu that switches pages — **Game**, **Install
-  Mods**, **Components**, **Installed Mods**, and **Backup**. The footer holds **Settings**,
-  the current install mode, **Check for updates**, the language buttons, and the app version.
-- **Content (right):** the selected page. The **Install Mods** page has three sub-tabs —
-  **General**, **Menyoo XML**, and **Add-on**. A status bar at the bottom is shared by every
-  page and shows the latest result.
+4. Install it for real:
 
-## Switching language
+   ```
+   gtavmm install path/to/some-mod.zip
+   ```
 
-Click **EN**, **繁**, or **简** in the sidebar to switch instantly between English, Traditional
-Chinese, and Simplified Chinese. This is purely a display change — nothing on disk is
-modified. Language packs are embedded in the executable, and can be overridden by editing the
-JSON files in the `Localization` folder next to it. The default at startup is always English.
+   By default this targets plain single-player conventions. For an LSPDFR install, add
+   `--mode lspdfr`. See [Game Setup and Launch](Game-Setup-and-Launch) for what `--mode` changes.
 
-If a label ever shows a raw key instead of text, that string is missing from the active
-language pack — it falls back to English, or to the key name as a last resort.
+## Next steps
+
+- [Installing Mods](Installing-Mods) — supported formats and what gets rejected (and why)
+- [Managing Installed Mods](Managing-Installed-Mods) — enabling/disabling, uninstalling, history
+- [Safety Model](Safety-Model) — what backups and protections exist before you install anything
+  destructive

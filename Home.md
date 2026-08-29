@@ -1,61 +1,50 @@
-# GTAV Mods Manager
+# GTAV Mods Manager Wiki
 
-A minimalist, safety-first mod manager for Grand Theft Auto V on Windows. It detects your
-game installation, identifies mod file types, deploys files to the correct directories, and
-protects your game's core binaries at every step.
+A cross-platform (Windows + Linux) mod manager for Grand Theft Auto V — Legacy and Enhanced
+single-player mods, LSPDFR, and FiveM.
 
-Two rules are never broken, anywhere in the app:
+## Current status (read this first)
 
-1. **Core game binaries are never modified** (`GTA5.exe`, `GTA5_Enhanced.exe`, `PlayGTAV.exe`,
-   launcher/anti-cheat binaries, or any `.exe` in the game tree).
-2. **Destructive changes require double-consent** — anything that overwrites or deletes an
-   existing file asks you to confirm twice.
+- **Core engine (`gtavmm-core`) and CLI (`gtavmm-cli`)**: functional, tested against real mod
+  files, and the most complete way to use every feature today.
+- **Desktop app (`gtavmm-app`)**: under active development, not feature-complete. It has a
+  working navigation shell with English/Traditional Chinese support, and a few pages wired to
+  real backend commands (Legacy SP mod listing, the FiveM server load-order tool, the SP→FiveM
+  converter). The install wizard and most other pages are placeholders or not built yet.
 
-➡️ **[Download the latest release](https://github.com/SpaceSquare640/GTAV_Mods_Manager/releases/latest)**
+If a page below describes something the desktop app can't do yet, it's describing the CLI —
+each page says which.
 
----
+## Pages
 
-## Wiki contents
+- **[Getting Started](Getting-Started)** — install prerequisites, first run, detecting your game
+- **[Game Setup and Launch](Game-Setup-and-Launch)** — how detection works, `--game-path`,
+  `--mode` (SP/LSPDFR/FiveM client)
+- **[Installing Mods](Installing-Mods)** — supported formats, `install`/`inspect`/`scan`
+- **[Managing Installed Mods](Managing-Installed-Mods)** — list, enable/disable, uninstall,
+  reinstall, search, history
+- **[Backup and Restore](Backup-and-Restore)** — per-mod backups, the recycle bin, full backups
+- **[SP to FiveM Converter](SP-to-FiveM-Converter)** — turning an SP add-on vehicle pack into a
+  FiveM resource
+- **[Advanced Tools](Advanced-Tools)** — profiles, the AI assistant, the prompt library, FiveM
+  resource load ordering, exporting your library, component checks
+- **[Safety Model](Safety-Model)** — what the tool refuses to do, protected files, conflict
+  detection, and why
+- **[Data Locations and Logs](Data-Locations-and-Logs)** — where the database, settings, and
+  logs live
+- **[Building and Releasing](Building-and-Releasing)** — building from source, running tests, CI
+- **[User Manual](User-Manual)** — the long-form reference covering everything above in one
+  place
+- **[FAQ](FAQ)**
+- **[Changelog](Changelog)**
 
-| Page | What's in it |
-|---|---|
-| **[[User Manual\|User-Manual]]** | The complete step-by-step tutorial — every feature, one page, numbered like a manual. Start here if you want the full walkthrough. |
-| **[[Changelog]]** | Every release, newest first, with downloads and SHA-256 checksums. |
-| **[[Getting Started\|Getting-Started]]** | Requirements, installing the app, first launch, switching language. |
-| **[[Game Setup and Launch\|Game-Setup-and-Launch]]** | Detecting your GTA V path, the component check, Script Hook V .NET nightly install, and **Launch Game / Launch Clean**. |
-| **[[Installing Mods\|Installing-Mods]]** | The install engine, `.zip` auto-extraction, Menyoo XML, add-on vehicles (dlcpacks), install modes, and conflict detection. |
-| **[[Managing Installed Mods\|Managing-Installed-Mods]]** | Editing mod details, enable/disable, uninstall, and Excel export. |
-| **[[Backup and Restore\|Backup-and-Restore]]** | One-click full `mods\` folder backup/restore, and how per-change automatic backups work. |
-| **[[SP to FiveM Converter\|SP-to-FiveM-Converter]]** | Converting single-player asset mods into FiveM server resources, including reading `.rpf` archives. |
-| **[[Advanced Tools\|Advanced-Tools]]** | The in-app file Editor and the read-only Install Helper. |
-| **[[Safety Model\|Safety-Model]]** | The rules that apply across the entire app: protected files, double-consent, backups, on-demand elevation. |
-| **[[Data Locations and Logs\|Data-Locations-and-Logs]]** | Where backups, logs, and settings live on disk. |
-| **[[Building and Releasing\|Building-and-Releasing]]** | Building from source and how CI/CD (GitHub Actions) builds and publishes releases. |
-| **[[FAQ]]** | Short answers to common questions. |
+## Reporting a problem
 
----
+Run `gtavmm report-crash` to generate a de-identified, pre-filled GitHub Issue draft — this only
+prints a URL and text for you to review; nothing is sent until you submit it yourself. Or open
+an issue directly: https://github.com/SpaceSquare640/GTAV_Mods_Manager/issues
 
-## Highlights
+## Contributing
 
-- Automatic GTA V path detection across Registry, Steam, Epic, and Rockstar.
-- A mod install engine that recognizes `.oiv`, `.asi`, `.dll`, `.lua`, `.zip`, and folders.
-- **Launch Game** / **Launch Clean (Mods Off)** — one click to disable every enabled mod, play
-  GTA Online clean, and have them restored automatically when the game closes.
-- A safety guard that can **never** modify core game binaries, with double-consent
-  verification and automatic backups before any change.
-- **SP → FiveM Converter** — turns single-player asset mods into ready-to-use FiveM resources,
-  including reading unencrypted `.rpf` archives directly.
-- Tri-language interface: English, Traditional Chinese, and Simplified Chinese (default English).
-
-## Safety notice
-
-This tool never alters `GTA5.exe`, `GTA5_Enhanced.exe`, `PlayGTAV.exe`, or other protected core
-files. Always mod a legitimately owned copy, and avoid using mods in GTA Online — doing so
-violates Rockstar's Terms of Service.
-
-## Links
-
-- [Repository](https://github.com/SpaceSquare640/GTAV_Mods_Manager)
-- [Releases](https://github.com/SpaceSquare640/GTAV_Mods_Manager/releases)
-- [[User Manual|User-Manual]] (this wiki, English) — also in [繁體中文](https://github.com/SpaceSquare640/GTAV_Mods_Manager/blob/main/docs/USER_MANUAL.zh-TW.md) / [简体中文](https://github.com/SpaceSquare640/GTAV_Mods_Manager/blob/main/docs/USER_MANUAL.zh-CN.md) in the repository
-- [License](https://github.com/SpaceSquare640/GTAV_Mods_Manager/blob/main/LICENSE)
+See [CONTRIBUTING.md](https://github.com/SpaceSquare640/GTAV_Mods_Manager/blob/main/CONTRIBUTING.md)
+in the repository.

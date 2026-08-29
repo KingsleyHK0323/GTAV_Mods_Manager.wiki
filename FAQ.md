@@ -1,36 +1,47 @@
 # FAQ
 
-**Does this modify GTA5.exe?**
-No. Core binaries are never touched — see [[Safety Model]].
+**Is there a desktop app?**
+Yes, but it's under active development and not feature-complete — see [Home](Home) for exactly
+what's wired up so far. The CLI covers everything today.
 
-**Can I use mods in GTA Online?**
-No. Use mods only in Story Mode. Modding GTA Online violates Rockstar's Terms of Service. Use
-[[Game Setup and Launch|Game-Setup-and-Launch]] → **Launch Clean** to play Online without your
-mods active.
+**Does this download mods for me?**
+No. Source integration is deliberately manual-link-only — you find and download mods yourself
+(e.g. from GTA5-Mods.com or LCPDFR.com), then point this tool at the file. This was a
+deliberate scope decision, not a missing feature: no clear, verifiable public API/developer
+terms exist for either site, so automated fetching was ruled out to avoid a terms-of-service
+gray area.
 
-**Do I need to install .NET?**
-Not for the self-contained release build — it's self-contained. A smaller framework-dependent
-build is also published, which does need the .NET 8 Desktop Runtime; see [[Getting Started]].
+**Why doesn't it support `.rar`?**
+No mature pure-Rust RAR decoder exists, and the format's licensing situation makes bundling a
+native `unrar` an awkward fit for an AGPL project. It's explicitly detected and rejected with a
+clear message — extract it yourself and point the tool at the folder. See
+[Installing Mods](Installing-Mods#supported-formats).
 
-**Does the update check or nightly install send my data anywhere?**
-No. They only read public GitHub release information and (for the nightly) download the
-official archive.
+**Why doesn't it support `.oiv` directly?**
+Every real `.oiv` package tested so far modifies RPF archive contents internally, which this
+tool doesn't do. Earlier versions tried to distinguish "simple" from "complex" `.oiv` packages,
+until a real EUP sample was found to be misclassified as simple when it actually rewrote RPF
+internals — after that, `.oiv` handling was simplified to "always redirect to OpenIV," which is
+safer than guessing wrong. See [Safety Model](Safety-Model#rar-and-oiv-are-refused-not-guessed-at).
 
-**Where did my original files go?**
-They are copied into `backups\` before any change and can be restored from there, or via
-**Restore mods** for the whole folder — see [[Backup and Restore]] and
-[[Data Locations and Logs|Data-Locations-and-Logs]].
+**Is the AI assistant required?**
+No — off by default, opt-in, and the rest of the tool works fully without it. When enabled, you
+choose local Ollama (nothing leaves your machine) or your own cloud API key.
 
-**Can I use `.rar`/`.7z` mod archives?**
-Not directly — extract them with your usual archive tool first, then select the extracted
-folder. `.zip` archives are unpacked automatically. See [[Installing Mods]].
+**Does the AI assistant do anything automatically?**
+No. Every suggestion expands to an explicit Plan you review before anything executes. Only two
+low-risk action kinds (enable/disable a mod) can ever be whitelisted to skip the manual
+confirmation step — nothing else, ever, even if you try to whitelist it.
 
-**My game is running and an action is blocked — why?**
-Install, uninstall, enable/disable, and Launch Game are all blocked while the game process is
-detected as running, so mod files are never moved out from under a live session. Close the
-game and retry.
+**Where's my data stored?**
+See [Data Locations and Logs](Data-Locations-and-Logs) — a local SQLite database, no cloud sync,
+no telemetry beyond what you explicitly opt into (crash reports you choose to submit, AI
+requests you choose to send).
 
-**Something went wrong — where do I look?**
-Check the newest file under `logs\` (one per day) — see
-[[Data Locations and Logs|Data-Locations-and-Logs]]. If the app itself failed to start, check
-`crash.log` next to the executable.
+**Does it work on Linux / with Proton?**
+Yes — detection covers Proton `compatdata` scanning, and a manual `--game-path` override is
+always available if auto-detection misses your setup.
+
+**Is this affiliated with Rockstar Games?**
+No. This is an unofficial, non-commercial, open-source project. See
+[TERMS.md](https://github.com/SpaceSquare640/GTAV_Mods_Manager/blob/main/TERMS.md).

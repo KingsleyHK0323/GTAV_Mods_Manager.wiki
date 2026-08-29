@@ -1,96 +1,60 @@
 # Installing Mods
 
-## The install engine
+## Supported formats
 
-**What it is.** The core engine: it analyzes a mod, maps each file to its target directory,
-and deploys it through the full safety pipeline. Use it whenever you add a new mod (`.oiv`,
-`.asi`, `.dll`, `.lua`, `.zip`, or a folder).
+| Format | Handling |
+|---|---|
+| A plain folder | Recursed into and installed as-is (loose-file replacer mods) |
+| `.asi` | Installed to the game root (or wherever the active mode's provider says `.asi` files go) |
+| `.dll` | Classified by the active `--mode` (e.g. SHVDN `scripts\` for plain SP, RAGE Plugin Hook's `Plugins\` for LSPDFR) |
+| `.xml` (Menyoo) | Recognized by root tag (`<SpoonerPlacements>` for spooner saves, `<OutfitPedData>` for outfits) and routed to the right Menyoo subfolder |
+| `.zip` | Extracted to a temp folder, then classified the same way a folder would be |
+| `.7z` | Same as `.zip` |
+| `.oiv` | **Not installed directly.** Every real `.oiv` package we've tested modifies RPF archive contents internally, which this tool doesn't do. `inspect`/`install` will tell you to use OpenIV instead. |
+| `.rar` | **Not supported.** There's no mature pure-Rust RAR decoder, and the format is patent-encumbered enough that bundling a native `unrar` isn't a clean fit for an AGPL project either. Extract it yourself first (7-Zip, WinRAR, etc.) and point the tool at the extracted folder. |
+| Anything else | Reported as an unrecognized format — nothing is silently skipped or partially installed |
 
-**How to use it.**
-1. Click **Select File** or **Select Folder**.
-2. Check the detected file count shown below the buttons.
-3. Click **Install**.
+Add-on content (vehicle/weapon/EUP packs shipped as `dlcpacks\` folders) is detected inside
+`.zip`/`.7z`/plain-folder inputs and gets a `dlclist.xml` entry, same as the community convention.
 
-**Under the hood.** The pipeline is: analyze → map targets → safety gate → conflict check →
-double-consent (if needed) → on-demand elevation → backup → deploy → verify → rollback on
-failure. Typical mappings: `.asi` and loader `.dll` → game root; `.lua` → `scripts\`; `.oiv` →
-handled through the OpenIV core.
+## Previewing before you install
 
-If any file would touch a protected core binary, the **entire** install is blocked. If
-existing files would change, you must give double-consent first. Any failure triggers an
-automatic rollback from the backup set — see [[Safety Model]].
+```
+gtavmm inspect path/to/mod
+```
 
-*Install blocked?* The mod tried to write a protected/core file (by design). *Install
-failed?* It was rolled back; check the newest file in `logs\`.
+Read-only. Shows the classified format, target paths, and any conflicts — without writing a
+single file or touching the database. This is the "Install Helper" from the design spec: use it
+whenever you're unsure what a mod will actually do.
 
-## `.zip` archives
+## Scanning before you install
 
-Selecting a `.zip` unpacks it into a private temp folder automatically — you never need to
-extract it yourself first; its contents are then analyzed exactly like a folder. Archive
-extraction is read-only toward the source `.zip` — the private temp folder is the only place
-written to.
+```
+gtavmm scan path/to/mod
+```
 
-`.rar` and `.7z` are **not** auto-extracted (there is no extractor for them built into .NET,
-and this tool avoids adding a third-party dependency just for that); pick those with your
-normal archive tool, then select the extracted folder instead.
+Runs the file through your OS's native antivirus (Windows Defender on Windows, `clamscan` if
+present on Linux) before you commit to installing it. There's no bundled scan engine — the tool
+reports plainly if nothing is available on your system rather than pretending to have scanned
+something it didn't.
 
-*Could not open this .zip?* The archive is corrupt or password-protected — extract it
-yourself and select the folder. *.rar/.7z are not supported?* Extract with your usual archive
-tool first.
+## Installing
 
-## Menyoo XML files
+```
+gtavmm install path/to/mod
+```
 
-**What it is.** Installs Menyoo save files (`.xml`) into the correct `menyooStuff` subfolder
-so Menyoo can load them in-game — object-spooner maps, saved vehicles, outfits, and weapon
-loadouts.
+- Backs up anything the install would overwrite, by default (see [Backup and Restore](Backup-and-Restore)).
+- Refuses to overwrite [protected files](Safety-Model#protected-files) outright.
+- If installing would overwrite another *installed mod's* files, you'll be asked to confirm the
+  override explicitly — this is never silent.
+- Pass `--mode lspdfr` for an LSPDFR install, or `--mode fivem-client` for a FiveM client asset
+  mod (which requires `--game-path` pointing at the FiveM client, since there's no
+  auto-detection for it). See [Game Setup and Launch](Game-Setup-and-Launch).
 
-**How to use it.**
-- *Automatic:* click **Select File**, choose the `.xml`, and the app reads its root element to
-  pick the right subfolder. Then click **Install**.
-- *Manual:* click **Menyoo XML** to reveal four buttons, then click the one for the folder you
-  want. A file picker opens; choose the `.xml` and click **Install**. The four targets are:
-  - **Outfit** → `…\Grand Theft Auto V\menyooStuff\Outfit`
-  - **Spooner** → `…\Grand Theft Auto V\menyooStuff\Spooner`
-  - **Vehicle** → `…\Grand Theft Auto V\menyooStuff\Vehicle`
-  - **WeaponsLoadout** → `…\Grand Theft Auto V\menyooStuff\WeaponsLoadout`
+## After installing
 
-Auto-detection inspects the XML root element (e.g. `SpoonerPlacements` → Spooner, `Vehicle` →
-Vehicle, `OutfitStyle`/`Ped` → Outfit, `WeaponLoadout`/`Loadout` → WeaponsLoadout). The folder
-names are fixed and match Menyoo's on-disk layout exactly. The file is then deployed through
-the standard install pipeline: overwriting an existing save triggers double-consent and the
-original is backed up first.
-
-*"Not a recognized Menyoo XML"?* The root element wasn't recognized; turn on **Menyoo XML**
-and pick the correct folder button to place it manually.
-
-## Add-on vehicles (dlcpacks)
-
-**What it is.** Installs add-on content packaged as a folder containing `dlc.rpf`.
-
-**How to use it.**
-1. In **Settings**, choose **Assisted** or **Advanced** (Safe mode rejects dlcpacks — see
-   [[Managing Installed Mods|Managing-Installed-Mods]] → Install Modes).
-2. Select the folder that contains `dlc.rpf` and click **Install**.
-3. *Assisted:* paste the copied line into `dlclist.xml` in OpenIV and save. *Advanced:* the
-   entry is added automatically to the `dlclist.xml` you configured.
-
-The pack is copied to `mods\update\x64\dlcpacks\<name>\` (the name is lowercased). The
-registration line is `dlcpacks:\<name>\`. The app never writes inside encrypted `.rpf`
-archives. Uninstalling removes the dlcpack files and, in Advanced, the `dlclist.xml` entry.
-
-*Not detected as a dlcpack?* The selected folder (or one sub-folder) must directly contain
-`dlc.rpf`.
-
-## Mod conflict detection
-
-**What it is.** A pre-install check that warns when a mod you're about to install would
-overwrite files already deployed by another installed mod. It runs automatically on every
-install — you don't trigger it manually.
-
-If overlaps are found, a dialog lists each conflicting file and the mod that already owns it.
-Choose **Install anyway** to continue (you still pass through the normal overwrite
-double-consent) or **Cancel** to stop with no changes. Detection is advisory and read-only; it
-never changes files by itself.
-
-The **Installed Mods** page also warns when two or more *enabled* mods already overlap — same
-file, or the same dlcpack name — see [[Managing Installed Mods|Managing-Installed-Mods]].
+- [`gtavmm list-mods`](Managing-Installed-Mods) to see what's installed and its status
+- [`gtavmm history`](Managing-Installed-Mods#history) to see everything that's happened
+- If something looks wrong, `gtavmm uninstall <id>` or restore from the
+  [recycle bin](Backup-and-Restore#recycle-bin)
